@@ -34,6 +34,28 @@
       transition: background 0.4s ease, color 0.4s ease;
     }
 
+    section[id] {
+      scroll-margin-top: 90px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      z-index: 11000;
+      padding: 10px 16px;
+      border-radius: 6px;
+      background: var(--primary-neon);
+      color: #000;
+      font-weight: 700;
+      text-decoration: none;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus {
+      top: 12px;
+      color: #000;
+    }
+
     /* Interactive Orange Mode (Light/Alt Mode Theme Switch) */
     body.light-mode {
       --primary-neon: #ff7300;
@@ -109,6 +131,21 @@
       text-shadow: 0 0 8px var(--primary-neon);
       font-weight: 700;
     }
+    .navbar-toggler {
+      border-color: var(--primary-neon);
+      color: var(--primary-neon);
+      box-shadow: none;
+    }
+    .navbar-toggler:focus {
+      box-shadow: 0 0 0 0.25rem rgba(0, 255, 247, 0.25);
+    }
+    body.light-mode .navbar-toggler {
+      border-color: var(--primary-neon);
+      color: var(--primary-neon);
+    }
+    body.light-mode .navbar-toggler:focus {
+      box-shadow: 0 0 0 0.25rem rgba(255, 115, 0, 0.25);
+    }
     .nav-link {
       color: var(--text-main) !important;
       font-weight: 600;
@@ -126,6 +163,13 @@
     }
     .nav-link:hover::after, .nav-link.active::after {
       width: 100%;
+    }
+    .nav-link:focus-visible,
+    .navbar-brand:focus-visible,
+    .btn:focus-visible,
+    .form-control:focus-visible {
+      outline: 3px solid var(--primary-neon);
+      outline-offset: 3px;
     }
 
     /* Hero Unit Components */
@@ -261,27 +305,63 @@
       background-color: #e5e5e5;
       color: #b11818;
     }
+
+    @media (max-width: 575.98px) {
+      body {
+        padding-top: 66px;
+      }
+      .hero {
+        padding: 55px 12px;
+      }
+      .photo-name-box h5 {
+        font-size: 1.8rem;
+      }
+      .typewriter-text {
+        font-size: 1.45rem;
+        min-height: 42px;
+      }
+      .lead {
+        font-size: 1.1rem !important;
+      }
+      .section-title {
+        margin-top: 40px;
+        font-size: 1.6rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
     
     
   </style>
 </head>
 <body>
 
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <!-- Responsive Navbar -->
     <nav class="navbar navbar-expand-lg fixed-top custom-navbar navbar-dark">
       <div class="container">
-        <a class="navbar-brand" href="#" onclick="triggerBrandEffect()">UTKARSH TIWARY</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-          <i class="bi bi-list text-info"></i>
+        <a class="navbar-brand" href="#hero" onclick="triggerBrandEffect()">UTKARSH TIWARY</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list" aria-hidden="true"></i>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto align-items-center">
-            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-            <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-            <li class="nav-item"><a class="nav-link" href="#resume">Matrix</a></li>
-            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about" aria-current="false">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projects" aria-current="false">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="#resume" aria-current="false">Matrix</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact" aria-current="false">Contact</a></li>
             <li class="nav-item ms-lg-3">
-              <button class="btn btn-sm btn-outline-light rounded-circle" id="themeToggle" title="Toggle System Theme">🌙</button>
+              <button class="btn btn-sm btn-outline-light rounded-circle" id="themeToggle" type="button" title="Toggle System Theme" aria-label="Switch to light theme" aria-pressed="false">🌙</button>
             </li>
           </ul>
         </div>
@@ -289,7 +369,7 @@
     </nav>
 
     <!-- Main Hero Matrix Dashboard -->
-    <main class="container">
+    <main class="container" id="main-content">
       <section class="hero" id="hero">
         <div class="container">
           <div class="photo-name-box">
@@ -389,17 +469,17 @@
               <form action="https://formspree.io/f/mnqkplvo" method="POST">
                 <div class="row">
                   <div class="col-md-6 mb-3">
-                    <label class="form-label font-monospace">Identity.Name()</label>
-                    <input type="text" class="form-control" name="name" placeholder="John Doe" required>
+                    <label class="form-label font-monospace" for="contact-name">Identity.Name()</label>
+                    <input type="text" class="form-control" id="contact-name" name="name" placeholder="John Doe" autocomplete="name" required>
                   </div>
                   <div class="col-md-6 mb-3">
-                    <label class="form-label font-monospace">Identity.Email()</label>
-                    <input type="email" class="form-control" name="email" placeholder="name@domain.com" required>
+                    <label class="form-label font-monospace" for="contact-email">Identity.Email()</label>
+                    <input type="email" class="form-control" id="contact-email" name="email" placeholder="name@domain.com" autocomplete="email" required>
                   </div>
                 </div>
                 <div class="mb-3">
-                  <label class="form-label font-monospace">Message.Payload()</label>
-                  <textarea class="form-control" rows="4" name="message" placeholder="Type data stream payload..." required></textarea>
+                  <label class="form-label font-monospace" for="contact-message">Message.Payload()</label>
+                  <textarea class="form-control" id="contact-message" rows="4" name="message" placeholder="Type data stream payload..." required></textarea>
                 </div>
                 <button type="submit" class="btn btn-game w-100">Broadcast Terminal Stream</button>
               </form>
@@ -436,9 +516,15 @@
 
       // Theme Mutation Observer
       document.addEventListener("DOMContentLoaded", function () {
-        AOS.init({ duration: 800, once: true });
-        typewriterStarted = true;
+        AOS.init({
+          duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 800,
+          once: true
+        });
+        typewriterStarted = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         typeWelcome();
+        if (!typewriterStarted) {
+          document.getElementById("typewriter-welcome").textContent = welcomeText;
+        }
         
         const toggleBtn = document.getElementById("themeToggle");
         const body = document.body;
@@ -446,17 +532,52 @@
         if (localStorage.getItem("theme") === "light") {
           body.classList.add("light-mode");
           toggleBtn.innerHTML = "☀️";
+          toggleBtn.setAttribute("aria-label", "Switch to dark theme");
+          toggleBtn.setAttribute("aria-pressed", "true");
         }
 
         toggleBtn.addEventListener("click", function () {
           body.classList.toggle("light-mode");
           if (body.classList.contains("light-mode")) {
             toggleBtn.innerHTML = "☀️";
+            toggleBtn.setAttribute("aria-label", "Switch to dark theme");
+            toggleBtn.setAttribute("aria-pressed", "true");
             localStorage.setItem("theme", "light");
           } else {
             toggleBtn.innerHTML = "🌙";
+            toggleBtn.setAttribute("aria-label", "Switch to light theme");
+            toggleBtn.setAttribute("aria-pressed", "false");
             localStorage.setItem("theme", "dark");
           }
+        });
+
+        const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
+        const sections = navLinks
+          .map(link => document.querySelector(link.getAttribute("href")))
+          .filter(Boolean);
+
+        if ("IntersectionObserver" in window) {
+          const sectionObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (!entry.isIntersecting) return;
+              navLinks.forEach(link => {
+                const isActive = link.getAttribute("href") === "#" + entry.target.id;
+                link.classList.toggle("active", isActive);
+                link.setAttribute("aria-current", isActive ? "page" : "false");
+              });
+            });
+          }, { rootMargin: "-35% 0px -55% 0px" });
+
+          sections.forEach(section => sectionObserver.observe(section));
+        }
+
+        document.querySelectorAll('.navbar-collapse .nav-link').forEach(link => {
+          link.addEventListener("click", () => {
+            const navbar = document.getElementById("navbarNav");
+            if (navbar.classList.contains("show") && window.bootstrap) {
+              bootstrap.Collapse.getOrCreateInstance(navbar).hide();
+            }
+          });
         });
       });
 
